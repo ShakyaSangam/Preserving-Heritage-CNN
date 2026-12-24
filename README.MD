@@ -165,14 +165,6 @@ The model without augmentation achieved better overall testing accuracy (93%) co
 
 This experiment demonstrates that data augmentation does not always improve model performance. Its effectiveness depends on the dataset, transformations, and model configuration.
 
-### Training and Validation Accuracy
-
-The training and validation accuracy curves were visualized for both models to compare learning behavior and investigate potential overfitting.
-
-<!-- Add your training and validation accuracy comparison plot here -->
-
-![Training and Validation Accuracy](images/training-validation-accuracy.png)
-
 ### Confusion Matrix
 
 Confusion matrices were generated to understand how accurately the models classified individual architectural categories and to identify classes that were frequently misclassified.
@@ -181,11 +173,11 @@ Confusion matrices were generated to understand how accurately the models classi
 
 **Without Augmentation**
 
-![Confusion Matrix Without Augmentation](image/confusion-Matrix-without-aug.png)
+![Confusion Matrix Without Augmentation](image/confusion-Matrix-without-aug.PNG)
 
 **With Augmentation**
 
-![Confusion Matrix With Augmentation](image/confusion-Matrix-with-aug.png)
+![Confusion Matrix With Augmentation](image/confusion-Matrix-with-aug.PNG)
 
 
 ## 🛠️ Technologies & Libraries
