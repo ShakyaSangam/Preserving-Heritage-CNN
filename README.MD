@@ -82,14 +82,6 @@ Dataset configuration:
 - Label encoding: Categorical
 - Validation split: 20%
 
-### Sample Image Visualization
-
-Sample images from each architectural category were visualized using OpenCV and Matplotlib to understand the different structures and their visual characteristics.
-
-<!-- Add your sample image visualization here -->
-
-![Sample Images from Different Architectural Classes](images/sample-architectural-classes.png)
-
 ### Transfer Learning – ResNet50
 
 The project uses **ResNet50**, a pre-trained convolutional neural network with ImageNet weights.
@@ -112,10 +104,13 @@ Two different models were trained to investigate the impact of image augmentatio
 **Without Augmentation**
 
 The original training images were used without applying additional transformations.
+![alt text](image/without-aug.png)
+
 
 **With Augmentation**
 
 The following transformations were applied during training:
+![alt text](image/with-aug.png)
 
 - Random Horizontal Flip
 - Random Rotation (0.1)
@@ -125,17 +120,11 @@ These transformations introduce variations into training images and help the mod
 
 ### Image Augmentation Comparison
 
-**Without Augmentation**
+**Without Augmentation** | **With Augmentation**
 
 <!-- Replace with your original image -->
 
-![Images Without Augmentation](images/without-augmentation.png)
-
-**With Augmentation**
-
-<!-- Replace with your augmented image -->
-
-![Images With Augmentation](images/with-augmentation.png)
+![Images Without Augmentation](image/compare-aug.png)
 
 ### Model Training Configuration
 
@@ -192,92 +181,12 @@ Confusion matrices were generated to understand how accurately the models classi
 
 **Without Augmentation**
 
-![Confusion Matrix Without Augmentation](images/confusion-matrix-without-augmentation.png)
+![Confusion Matrix Without Augmentation](image/confusion-Matrix-without-aug.png)
 
 **With Augmentation**
 
-![Confusion Matrix With Augmentation](images/confusion-matrix-with-augmentation.png)
+![Confusion Matrix With Augmentation](image/confusion-Matrix-with-aug.png)
 
----
-
-## 📊 Part 2: Tourism Data Analysis & Recommendation System
-
-### Dataset Overview
-
-Three datasets were used for tourism analysis:
-
-| Dataset | Description |
-|---|---|
-| `user.csv` | Contains user demographic information, including user ID, location, and age. |
-| `tourism_with_id.csv` | Contains tourist attraction information, including destination name, category, city, price, rating, and geographical coordinates. |
-| `tourism_rating.csv` | Contains user IDs, place IDs, and user ratings used to develop the recommendation system. |
-
-### Data Cleaning and Preprocessing
-
-The following preprocessing operations were performed:
-
-- Imported the tourism datasets using Pandas.
-- Inspected dataset dimensions and data types.
-- Checked for missing values and duplicate records.
-- Removed duplicate entries.
-- Removed unnecessary unnamed columns.
-- Removed the coordinate column where separate latitude and longitude values were available.
-- Investigated invalid and missing values in tourism attributes.
-
-### Exploratory Data Analysis (EDA)
-
-Several analyses were performed to understand tourist behavior and destination preferences.
-
-**1. User Demographic Analysis**
-- Analyzed the age distribution of tourists.
-- Identified the locations from which tourists were coming.
-- Examined the distribution of users who provided tourism ratings.
-
-**2. Tourist Destination Analysis**
-- Identified different categories of tourist attractions.
-- Explored tourism destinations across Indonesian cities.
-- Investigated highly rated tourist destinations.
-- Analyzed destinations suitable for nature enthusiasts.
-
-**3. Tourist Preference Analysis**
-- Combined tourism destination information with user ratings.
-- Identified the most popular tourist attractions.
-- Compared destination popularity across cities.
-- Investigated which tourism categories received the most user interest.
-
-### Tourism Recommendation System
-
-A collaborative filtering recommendation system was developed using **Cosine Similarity**.
-
-The recommendation engine uses user ratings to identify similarities between tourist destinations.
-
-Main implementation steps:
-
-1. Combined tourism destination information with user ratings.
-2. Created a User-Item Rating Matrix.
-3. Calculated the average rating for each user.
-4. Centered user ratings by subtracting individual user averages.
-5. Replaced missing values with zero.
-6. Calculated cosine similarity between tourist destinations.
-7. Generated recommendations based on the similarity scores.
-
-**Cosine Similarity Formula:**
-
-\[
-Similarity(A,B)=\frac{A\cdot B}{\|A\|\|B\|}
-\]
-
-The `recommendPlaces()` function accepts a tourist destination name and returns similar places to visit.
-
-Example:
-
-```python
-recommendPlaces("Monumen Nasional", n=5)
-```
-
-The function returns up to five recommended tourist destinations based on similarity.
-
----
 
 ## 🛠️ Technologies & Libraries
 
@@ -297,100 +206,9 @@ The function returns up to five recommended tourist destinations based on simila
 | Jupyter Notebook | Development and experimentation |
 
 ---
-
-## 📂 Project Structure
-
-```text
-Preserving-Heritage/
-│
-├── images/
-│   ├── sample-architectural-classes.png
-│   ├── without-augmentation.png
-│   ├── with-augmentation.png
-│   ├── training-validation-accuracy.png
-│   ├── confusion-matrix-without-augmentation.png
-│   └── confusion-matrix-with-augmentation.png
-│
-├── preserving-heritage.ipynb
-│
-├── dataset/
-│   ├── Structures_Dataset/
-│   │   ├── altar/
-│   │   ├── apse/
-│   │   ├── bell_tower/
-│   │   └── ...
-│   │
-│   ├── Dataset_test/
-│   │   ├── altar/
-│   │   ├── apse/
-│   │   └── ...
-│   │
-│   └── Part2/
-│       ├── user.csv
-│       ├── tourism_with_id.csv
-│       └── tourism_rating.csv
-│
-├── README.md
-└── requirements.txt
 ```
 
 *Note: The dataset directories are illustrative. The original datasets are not included in this repository.*
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd YOUR-REPOSITORY
-```
-
-### 3. Create a Virtual Environment (Optional)
-
-```bash
-python -m venv venv
-```
-
-Activate the environment:
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-### 4. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Prepare the Datasets
-
-Download and extract the required datasets into the appropriate directories.
-
-Update the dataset paths inside the notebook to match your local environment.
-
-### 6. Run the Notebook
-
-```bash
-jupyter notebook preserving-heritage.ipynb
-```
-
-Run the notebook cells sequentially to reproduce the experiments and analysis.
 
 ---
 
@@ -404,9 +222,6 @@ Through this project, I gained practical experience in:
 - Preparing and managing image datasets.
 - Handling corrupted images.
 - Evaluating classification models using precision, recall, F1-score, and confusion matrices.
-- Performing exploratory data analysis on real-world datasets.
-- Understanding collaborative filtering and cosine similarity.
-- Developing a basic recommendation engine using user-item interactions.
 
 ---
 
@@ -417,8 +232,6 @@ Through this project, I gained practical experience in:
 - Optimize image augmentation parameters.
 - Improve model generalization through hyperparameter tuning.
 - Deploy the image classification model through a web application or API.
-- Develop an interactive tourism recommendation interface.
-- Incorporate geographical distance and tourist preferences into recommendations.
 
 ---
 
